@@ -1,27 +1,32 @@
 import { Bars3Icon } from '@heroicons/react/24/solid'
 import React from 'react'
+import { navLinks } from './navLinks'
 
 interface Props {
+    nav: boolean;
     openNav: () => void;
 }
-const Nav = ({openNav}:Props) => {
+
+const Nav = ({ nav, openNav }: Props) => {
   return (
-    <div className='w-[100%] top-0 h-[12vh] bg-[#141c27] shadow-md'>
-        <div id='home' className='flex items-center justify-between w-[80%] mx-auto h-[100%]'>
-            <h1 className='flex-[0.6] cursor-pointer text-[25px] text-white font-bold'>
-                WEB 
-                <span className='text-yellow-300'> DEV</span>
-            </h1>
-            <div className='nav-link'><a href='#home'>HOME</a></div>
-            <div className='nav-link'><a href='#about'>ABOUT ME</a></div>
-            <div className='nav-link'><a href='#services'>SERVICES</a></div>
-            <div className='nav-link'><a href='#projects'>PROJECTS</a></div>
-            <div className='nav-link'><a href='#contacts'>CONTACT</a></div>
-            <div onClick={openNav}>
-                <Bars3Icon className='w-[2rem] md:hidden h-[2rem] cursor-pointer text-yellow-300' />
-            </div>
+    <header className='fixed inset-x-0 top-0 z-50 bg-[#05070a]/75 backdrop-blur-md'>
+        <div className='mx-auto flex h-16 w-[88%] max-w-[1400px] items-center justify-between font-mono'>
+            <a href='#home' className='font-display text-lg font-semibold text-white'>
+                alien<span className='text-[#55e6a5]'>.</span>
+            </a>
+            <nav aria-label='Main' className='hidden gap-8 md:flex'>
+                {navLinks.slice(1).map(({ label, href }) => (
+                    <a key={href} href={href} className='text-sm text-slate-300 underline-offset-8 transition-colors hover:text-[#55e6a5] hover:underline'>
+                        {label}
+                    </a>
+                ))}
+            </nav>
+            <button type='button' onClick={openNav} aria-label='Open menu' aria-expanded={nav} aria-controls='mobile-menu'
+            className='-mr-2 p-2 text-white md:hidden'>
+                <Bars3Icon className='h-7 w-7' />
+            </button>
         </div>
-    </div>
+    </header>
   )
 }
 

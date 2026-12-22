@@ -1,37 +1,73 @@
+import { useGSAP } from '@gsap/react'
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid'
-import React from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import { SplitText } from 'gsap/dist/SplitText'
+import React, { useRef } from 'react'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
+
+const facts = [
+  { label: 'Studying', value: 'BSc Computer Science, University of Dar es Salaam' },
+  { label: 'Building', value: 'MicroBank Performer and Church Presenter' },
+  { label: 'Based in', value: 'Dar es Salaam, Tanzania' },
+]
 
 const About = () => {
+  const section = useRef<HTMLElement>(null)
+  const statement = useRef<HTMLParagraphElement>(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      // aria is off because the words stay in the page as normal, readable text.
+      const split = SplitText.create(statement.current, { type: 'words', tag: 'span', aria: 'none' })
+
+      gsap.fromTo(split.words, { opacity: 0.2 }, {
+        opacity: 1,
+        ease: 'none',
+        stagger: 0.5,
+        scrollTrigger: { trigger: statement.current, start: 'top 75%', end: 'bottom 50%', scrub: 0.4 },
+      })
+
+      return () => split.revert()
+    })
+  }, { scope: section })
+
   return (
-    <div id='about' className='bg-[#121121] pb-[3rem] pt-[4rem] md:pt-[8rem]'>
-        <div className='grid grid-cols-1 md:grid-cols-2 w-[80%] mx-auto gap-[3rem] items-center'>
-            <div>
-                <h1 className='text-[20px] font-bold uppercase text-[#55e6a5] mb-[1rem]'>
-                    ABOUT ME
-                </h1>
-                <h2 className='text-[25px] md:text-[35px] lg:text-[45px] md:leading-[3rem] leading-[2rem] capitalize mb-[3rem] font-bold text-white'>
-                    Transforming <span className='text-yellow-400'>Vision</span>
-                </h2>
-                <div className='mb-[3rem] flex items-center md:space-x-10'>
-                    <span className='w-[100px] hidden md:block h-[5px] bg-slate-400 rounded-sm'></span>
-                    <p className='text-[19px] text-slate-300 w-[80%]'>
-                        I am ambitious and always learning new skills. Having a dream of being the best programmer and developer.
+    <section ref={section} id='about' aria-labelledby='about-heading' className='bg-[#05070a] py-28 font-mono text-white lg:py-48'>
+        <div className='mx-auto w-[88%] max-w-[1400px]'>
+            <h2 id='about-heading' className='text-xl text-[#55e6a5] md:text-2xl'>About me</h2>
+            <p ref={statement} className='mt-8 max-w-[24ch] font-display text-[1.7rem] font-semibold leading-[1.35] sm:text-4xl sm:leading-[1.3] lg:text-[min(4vw,3.6rem)] lg:leading-[1.25]'>
+                I build software for people with a job to do: loan officers closing the month, and church teams
+                running a Sunday service. Both apps keep working when the internet doesn&apos;t.
+            </p>
+
+            <div className='mt-20 grid gap-14 lg:mt-28 lg:grid-cols-2 lg:gap-24'>
+                <div>
+                    <p className='max-w-[52ch] leading-relaxed text-slate-300'>
+                        I started with web apps in 2024, an online shop and a messenger, then moved on to desktop
+                        software with Rust and Electron. I&apos;m still a student, and still picking up new tools
+                        with every project.
                     </p>
+                    <a href='/cv/CV_kelvin.pdf' download='CV_Kelvin.pdf'
+                    className='mt-6 inline-flex items-center gap-2 py-2 underline decoration-slate-500 underline-offset-8 transition-colors hover:text-[#55e6a5]'>
+                        Download CV
+                        <ArrowDownTrayIcon className='h-5 w-5' />
+                    </a>
                 </div>
-                <a href='/cv/CV_Kelvin.pdf' download={'CV_Kelvin.pdf'}>
-                    <button className='px-[2rem] hover:bg-yellow-400 transition-all duration-200 py-[1rem] text-[18px]
-                    font-bold uppercase bg-[#55e6a5] text-black flex items-center space-x-2'>
-                        <p> Download CV</p>
-                        <ArrowDownTrayIcon className='w-[1.6rem] h-[1.7rem] text-black' />
-                    </button>
-                </a>
-            </div>
-            
-            <div data-aos="fade-left" className='w-[500px] bg-[url("/images/computer.jpg")] relative lg:h-[500px] mx-auto md:mx-0 h-[300px] opacity-50'> 
-                <div className='absolute w-100%] z-[10] bg-[#55e6a5] top-[-2rem] right-[-2rem]'></div>
+                <dl className='space-y-6'>
+                    {facts.map(({ label, value }) => (
+                        <div key={label} className='grid gap-1 sm:grid-cols-[8rem_1fr]'>
+                            <dt className='text-slate-400'>{label}</dt>
+                            <dd>{value}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </div>
-    </div>
+    </section>
   )
 }
 
