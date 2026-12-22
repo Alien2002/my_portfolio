@@ -16,10 +16,10 @@ const HomePage = () => {
   return (
     <div className='overflow-x-hidden'>
       <Head>
-        <title>Kelvin | Web Developer in Dar es Salaam</title>
-        <meta name='description' content='Portfolio of Kelvin, a web developer and computer science student at the University of Dar es Salaam, Tanzania.' />
-        <meta property='og:title' content='Kelvin | Web Developer in Dar es Salaam' />
-        <meta property='og:description' content='Projects, skills and contact details for Kelvin, a web developer in Tanzania.' />
+        <title>Kelvin | Software Developer in Dar es Salaam</title>
+        <meta name='description' content='Portfolio of Kelvin, a software developer in Dar es Salaam, Tanzania, who builds desktop and web apps and designs graphics and video adverts.' />
+        <meta property='og:title' content='Kelvin | Software Developer in Dar es Salaam' />
+        <meta property='og:description' content='Projects, skills and contact details for Kelvin, a software developer in Tanzania.' />
         <meta property='og:type' content='website' />
       </Head>
       <div>
