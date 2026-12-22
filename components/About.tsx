@@ -7,10 +7,11 @@ import React, { useRef } from 'react'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
 
-const facts = [
-  { label: 'Studying', value: 'BSc Computer Science, University of Dar es Salaam' },
-  { label: 'Building', value: 'MicroBank Performer and Church Presenter' },
-  { label: 'Based in', value: 'Dar es Salaam, Tanzania' },
+const history = [
+  { period: 'Jun 2026 to now', place: 'Capstone Auditors International' },
+  { period: 'Jan to May 2026', place: 'e-Government Authority (eGA)', role: 'Intern' },
+  { period: 'Aug to Dec 2025', place: 'Meni Microfinance', role: 'Software developer' },
+  { period: '2022 to 2025', place: 'University of Dar es Salaam', role: 'BSc in Computer Science' },
 ]
 
 const About = () => {
@@ -40,16 +41,16 @@ const About = () => {
         <div className='mx-auto w-[88%] max-w-[1400px]'>
             <h2 id='about-heading' className='text-xl text-[#55e6a5] md:text-2xl'>About me</h2>
             <p ref={statement} className='mt-8 max-w-[24ch] font-display text-[1.7rem] font-semibold leading-[1.35] sm:text-4xl sm:leading-[1.3] lg:text-[min(4vw,3.6rem)] lg:leading-[1.25]'>
-                I build software for people with a job to do: loan officers closing the month, and church teams
-                running a Sunday service. Both apps keep working when the internet doesn&apos;t.
+                I&apos;m a software developer in Dar es Salaam. I&apos;ve worked in microfinance, government and audit,
+                and I like turning slow, manual work into software people enjoy using.
             </p>
 
             <div className='mt-20 grid gap-14 lg:mt-28 lg:grid-cols-2 lg:gap-24'>
                 <div>
                     <p className='max-w-[52ch] leading-relaxed text-slate-300'>
-                        I started with web apps in 2024, an online shop and a messenger, then moved on to desktop
-                        software with Rust and Electron. I&apos;m still a student, and still picking up new tools
-                        with every project.
+                        I started with web apps while studying computer science, then moved on to desktop software that
+                        keeps working when the internet doesn&apos;t. I also design the posters and video adverts that
+                        explain what I build, so I can take a product from the first screen to its launch.
                     </p>
                     <a href='/cv/CV_kelvin.pdf' download='CV_Kelvin.pdf'
                     className='mt-6 inline-flex items-center gap-2 py-2 underline decoration-slate-500 underline-offset-8 transition-colors hover:text-[#55e6a5]'>
@@ -57,14 +58,20 @@ const About = () => {
                         <ArrowDownTrayIcon className='h-5 w-5' />
                     </a>
                 </div>
-                <dl className='space-y-6'>
-                    {facts.map(({ label, value }) => (
-                        <div key={label} className='grid gap-1 sm:grid-cols-[8rem_1fr]'>
-                            <dt className='text-slate-400'>{label}</dt>
-                            <dd>{value}</dd>
-                        </div>
-                    ))}
-                </dl>
+                <div>
+                    <h3 className='text-[#55e6a5]'>Work and education</h3>
+                    <ol className='mt-6 space-y-6'>
+                        {history.map(({ period, place, role }) => (
+                            <li key={place} className='grid gap-1 sm:grid-cols-[11rem_1fr]'>
+                                <span className='text-slate-400'>{period}</span>
+                                <span>
+                                    {place}
+                                    {role && <span className='block text-slate-400'>{role}</span>}
+                                </span>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
             </div>
         </div>
     </section>

@@ -4,13 +4,13 @@ import gsap from 'gsap'
 import { ScrambleTextPlugin } from 'gsap/dist/ScrambleTextPlugin'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { SplitText } from 'gsap/dist/SplitText'
-import Image from 'next/image'
 import React, { useRef } from 'react'
 import SignalGrid, { type SignalGridHandle } from './SignalGrid'
+import SignalImage, { type SignalImageHandle } from './SignalImage'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, ScrambleTextPlugin)
 
-const ROLES = ['Computer Scientist', 'Web Developer', 'Programmer', 'Web Designer']
+const ROLES = ['Software Developer', 'Web Developer', 'Computer Scientist', 'Graphic Designer']
 const SYMBOLS = '01<>/[]{}#*+=~'
 
 const Alien = () => {
@@ -20,6 +20,7 @@ const Alien = () => {
   const name = useRef<HTMLHeadingElement>(null)
   const role = useRef<HTMLSpanElement>(null)
   const photo = useRef<HTMLDivElement>(null)
+  const picture = useRef<SignalImageHandle>(null)
   const grid = useRef<SignalGridHandle>(null)
 
   useGSAP(() => {
@@ -57,8 +58,9 @@ const Alien = () => {
             .set(intro.current, { display: 'none' })
             .addLabel('reveal', '-=0.35')
             .from(split.chars, { yPercent: 110, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, 'reveal')
-            .fromTo(photo.current, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, 'reveal')
-            .from('[data-photo-image]', { scale: 1.3, duration: 1.5, ease: 'power3.out' }, 'reveal+=0.2')
+            .fromTo(photo.current, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' }, 'reveal')
+            .call(() => { picture.current?.tuneIn() }, undefined, 'reveal+=0.3')
+            .from('[data-picture-layer]', { scale: 1.3, duration: 1.5, ease: 'power3.out' }, 'reveal+=0.2')
             .from(role.current, { duration: 1, scrambleText: { text: '', chars: SYMBOLS, speed: 0.5 } }, 'reveal+=0.4')
             .from('[data-rise]', { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, 'reveal+=0.5')
             .call(() => {
@@ -116,11 +118,11 @@ const Alien = () => {
                     <span ref={role} aria-hidden='true'>{ROLES[0]}</span>
                 </p>
                 <p data-rise className='mt-6 max-w-[52ch] text-base leading-relaxed text-slate-300'>
-                    I&apos;m studying for a Bachelor of Science in Computer Science at the University of Dar es Salaam,
-                    and I build web applications.
+                    I build desktop and web apps, and design the graphics and video adverts that introduce them.
+                    I currently work at Capstone Auditors International.
                 </p>
                 <div data-rise className='mt-10 flex flex-wrap items-center gap-x-8 gap-y-4'>
-                    <a href='#projects' className='bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
+                    <a href='#projects' className='rounded-xl bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
                         See my projects
                     </a>
                     <a href='/cv/CV_kelvin.pdf' download='CV_Kelvin.pdf'
@@ -132,8 +134,9 @@ const Alien = () => {
             </div>
 
             <div data-photo-layer>
-                <div ref={photo} className='relative aspect-[4/3] overflow-hidden lg:aspect-[4/5]'>
-                    <Image data-photo-image src='/images/me1.jpg' alt='Kelvin playing a keyboard outdoors at sunset' fill priority
+                <div ref={photo}>
+                    <SignalImage ref={picture} manual frameClassName='aspect-[4/3] lg:aspect-[4/5]'
+                    src='/images/me1.jpg' alt='Kelvin playing a keyboard outdoors at sunset' preload
                     sizes='(min-width: 1024px) 34vw, 88vw' className='object-cover object-[38%_35%]' />
                 </div>
                 <p data-rise className='mt-3 flex justify-between text-sm text-slate-400'>

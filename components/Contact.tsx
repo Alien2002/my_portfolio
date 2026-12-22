@@ -9,10 +9,7 @@ import React, { useRef, useState } from 'react'
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, Physics2DPlugin)
 
 const EMAIL = 'kelvinmaganigani@gmail.com'
-const phones = [
-  { label: '+255 689 180 518', href: 'tel:+255689180518' },
-  { label: '+255 769 192 214', href: 'tel:+255769192214' },
-]
+const PHONE = { label: '+255 741 334 181', href: 'tel:+255741334181' }
 
 const linkStyle = 'underline decoration-slate-600 underline-offset-8 transition-colors hover:text-[#55e6a5]'
 
@@ -29,18 +26,37 @@ const Contact = () => {
       if (!headingEl) return
       const split = SplitText.create(headingEl, { type: 'words,chars' })
       let busy = true
+      let scatterTimeline: gsap.core.Timeline | undefined
 
       const settle = { x: 0, y: 0, rotation: 0, autoAlpha: 1, duration: 1.4, ease: 'elastic.out(1, 0.6)', stagger: { each: 0.03, from: 'random' as const } }
 
-      gsap.fromTo(split.chars, {
+      const dropIn = gsap.fromTo(split.chars, {
         x: () => gsap.utils.random(-160, 160),
         y: () => gsap.utils.random(-220, -80),
         rotation: () => gsap.utils.random(-120, 120),
         autoAlpha: 0,
-      }, {
-        ...settle,
-        onComplete: () => { busy = false },
-        scrollTrigger: { trigger: headingEl, start: 'top 85%', once: true },
+      }, { ...settle, paused: true, onComplete: () => { busy = false } })
+
+      const play = () => {
+        scatterTimeline?.kill()
+        busy = true
+        dropIn.invalidate().restart()
+      }
+      const reset = () => {
+        scatterTimeline?.kill()
+        busy = true
+        dropIn.pause(0)
+      }
+
+      // Replays every time the heading comes back into view, from either direction.
+      ScrollTrigger.create({
+        trigger: headingEl,
+        start: 'top 85%',
+        end: 'bottom top',
+        onEnter: play,
+        onEnterBack: play,
+        onLeave: reset,
+        onLeaveBack: reset,
       })
 
       // Letters fly away from the point that was clicked, then come back.
@@ -48,7 +64,7 @@ const Contact = () => {
         if (busy) return
         busy = true
         context.add(() => {
-          gsap.timeline({ onComplete: () => { busy = false } })
+          scatterTimeline = gsap.timeline({ onComplete: () => { busy = false } })
             .to(split.chars, {
               duration: 1.3,
               rotation: () => gsap.utils.random(-360, 360),
@@ -99,7 +115,7 @@ const Contact = () => {
                     <a href={`mailto:${EMAIL}`} className={`mt-8 inline-block break-all text-lg sm:text-2xl ${linkStyle}`}>{EMAIL}</a>
                     <div className='mt-8'>
                         <button type='button' onClick={copyEmail}
-                        className='bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
+                        className='rounded-xl bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
                             Copy email
                         </button>
                         <span role='status' className='ml-4 text-sm text-slate-300'>
@@ -112,9 +128,7 @@ const Contact = () => {
                 <dl className='space-y-6'>
                     <div className='grid gap-1 sm:grid-cols-[8rem_1fr]'>
                         <dt className='text-slate-400'>Phone</dt>
-                        {phones.map(({ label, href }) => (
-                            <dd key={href} className='py-1 sm:col-start-2 sm:first-of-type:py-0'><a href={href} className={linkStyle}>{label}</a></dd>
-                        ))}
+                        <dd><a href={PHONE.href} className={linkStyle}>{PHONE.label}</a></dd>
                     </div>
                     <div className='grid gap-1 sm:grid-cols-[8rem_1fr]'>
                         <dt className='text-slate-400'>GitHub</dt>
