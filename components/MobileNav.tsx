@@ -14,7 +14,7 @@ interface Props {
 const MobileNav = ({ nav, closeNav }: Props) => {
   const panel = useRef<HTMLDivElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
-  const timeline = useRef<gsap.core.Timeline>()
+  const timeline = useRef<gsap.core.Timeline | null>(null)
 
   useGSAP(() => {
     timeline.current = gsap.timeline({ paused: true })
