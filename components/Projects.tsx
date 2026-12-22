@@ -2,8 +2,8 @@ import { useGSAP } from '@gsap/react'
 import { ArrowUpRightIcon } from '@heroicons/react/24/solid'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import Image from 'next/image'
 import React, { useRef } from 'react'
+import SignalImage from './SignalImage'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -102,12 +102,12 @@ const Projects = () => {
       })
 
       // Each screenshot drifts inside its frame as the frame crosses the screen.
-      gsap.utils.toArray<HTMLElement>('[data-shot]').forEach((shot) => {
-        gsap.fromTo(shot, { xPercent: -3, scale: 1.08 }, {
+      gsap.utils.toArray<HTMLElement>('[data-picture-layer]').forEach((shot) => {
+        gsap.fromTo(shot, { xPercent: -3, scale: 1.08, transformOrigin: '50% 0%' }, {
           xPercent: 3,
           scale: 1.08,
           ease: 'none',
-          scrollTrigger: { trigger: shot.parentElement, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
+          scrollTrigger: { trigger: shot.closest('[data-picture]'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
         })
       })
 
@@ -147,9 +147,8 @@ const Projects = () => {
 
                 {projects.map(({ title, description, tech, image, alt, status, link, linkLabel, note }) => (
                     <article data-panel key={title} className='group-data-[horizontal=true]:w-[min(62vw,115vh)]'>
-                        <div className='relative aspect-[1896/924] overflow-hidden bg-slate-800'>
-                            <Image data-shot src={image} alt={alt} fill sizes='(min-width: 1024px) 70vw, 88vw' className='origin-top object-cover' />
-                        </div>
+                        <SignalImage frameClassName='aspect-[1896/924]' src={image} alt={alt}
+                        sizes='(min-width: 1024px) 70vw, 88vw' className='object-cover' />
                         <div className='mt-6 grid content-start gap-x-12 gap-y-4 group-data-[horizontal=true]:min-h-[11.5rem] md:grid-cols-[auto_1fr]'>
                             <div>
                                 <h3 className='font-display text-2xl font-semibold lg:text-3xl'>{title}</h3>
@@ -175,7 +174,7 @@ const Projects = () => {
                 <div data-panel className='group-data-[horizontal=true]:w-[40vw]'>
                     <p className='font-display text-3xl font-bold leading-tight lg:text-[3.2vw]'>There&apos;s more on GitHub</p>
                     <a href='https://github.com/Alien2002' target='_blank' rel='noopener noreferrer'
-                    className='mt-8 inline-flex items-center gap-2 bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
+                    className='mt-8 inline-flex items-center gap-2 rounded-xl bg-[#55e6a5] px-7 py-4 font-semibold text-[#05070a] transition-colors hover:bg-yellow-400'>
                         See my code
                         <ArrowUpRightIcon className='h-4 w-4' />
                         <span className='sr-only'>(opens in a new tab)</span>

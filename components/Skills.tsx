@@ -12,12 +12,20 @@ const services = [
     text: 'Installable Windows software that keeps its data on the computer, so work carries on when the connection drops.',
   },
   {
-    title: 'Web apps',
-    text: 'Full-stack sites with user accounts, a database and an interface that works on a phone.',
+    title: 'Websites',
+    text: 'Fast sites for businesses, organisations and people, easy to read on a phone and easy to find.',
   },
   {
-    title: 'Building on open source',
-    text: 'Taking an existing codebase, learning how it fits together, and adding the features you need.',
+    title: 'Web apps',
+    text: 'Online shops, messaging and other full-stack systems, with user accounts and a database behind them.',
+  },
+  {
+    title: 'Web design',
+    text: 'Layout, type, colour and motion planned around what visitors came to do. This site is an example.',
+  },
+  {
+    title: 'Graphic design and video',
+    text: 'Posters, promotional graphics and video adverts that make clear what a product does and why it helps.',
   },
 ]
 
